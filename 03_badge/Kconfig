@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Options of the badge application itself. Set them in prj.conf, like any
+# other Kconfig option:
+#
+#   CONFIG_BADGE_NAME="Your Name"
+
+menu "Conference badge"
+
+config BADGE_NAME
+	string "Name shown on the badge"
+	default "Ada Lovelace"
+
+config BADGE_TITLE
+	string "Job title shown under the name"
+	default "Field Engineer"
+
+config BADGE_COMPANY
+	string "Company shown in the top left corner"
+	default "Canonical"
+
+config BADGE_QR_TEXT
+	string "Text encoded in the QR code"
+	default "https://ubuntu.com/zephyr"
+	help
+	  Usually a link: your LinkedIn or GitHub profile, or your
+	  company's website. Anything a phone camera can make sense of
+	  works.
+
+config BADGE_QR_CAPTION
+	string "Text shown next to the QR code"
+	default "Scan to connect"
+
+endmenu
+
+source "Kconfig.zephyr"
