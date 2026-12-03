@@ -1,0 +1,53 @@
+# West manifest for the Zephyr 26.04 LTS badge training.
+#
+# This is a "standalone project" manifest: it pins the exact Zephyr tree and
+# every out-of-tree module the training is built against, so every commit of
+# this repository can be restored to a known-good workspace.
+#
+# Canonical publishes the Zephyr 26.04 LTS tree and its modules as a single
+# manifest repository on Launchpad. Importing it here means `west update`
+# clones that whole tree at the 26.04.0 release tag.
+#
+# The three projects after it are not part of the LTS release. They are Zephyr
+# modules that live in their own repositories, and listing them here is all it
+# takes to make them part of every build in this workspace:
+#
+#   zephyr-ssd1677    display driver for the ePaper panel's SSD1677 controller
+#   zephyr-xiao-ee05  board definition for the XIAO ePaper Display Board EE05
+#   pouch             Golioth's protocol and SDK for exercises 4 and 5
+manifest:
+  remotes:
+    - name: canonical-lts
+      url-base: https://git.launchpad.net/~arctic-tern/zephyr-rtos/+git
+    - name: canonical
+      url-base: https://github.com/canonical
+    - name: golioth
+      url-base: https://github.com/golioth
+
+  projects:
+    - name: zephyr-manifest
+      remote: canonical-lts
+      revision: 26.04.0
+      path: zephyr-manifest
+      import: true
+
+    - name: zephyr-ssd1677
+      remote: canonical
+      revision: v0.1.0
+      path: modules/drivers/ssd1677
+
+    - name: zephyr-xiao-ee05
+      remote: canonical
+      revision: v0.1.0
+      path: modules/boards/xiao-ee05
+
+    # Pouch is under active development, so it is pinned to a release tag.
+    # v0.2.0 is the release tested against Zephyr 4.4, which 26.04 LTS is
+    # based on.
+    - name: pouch
+      remote: golioth
+      revision: v0.2.0
+      path: modules/lib/pouch
+
+  self:
+    path: app
