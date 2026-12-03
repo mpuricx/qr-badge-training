@@ -1,0 +1,16 @@
+# Workshop records the launched environment here; it is machine-specific.
+.workshop.lock
+
+build*/
+.vscode
+.cache
+__pycache__/
+
+# Device certificates and keys are created per badge and uploaded over USB.
+# They never belong in this repository.
+*.der
+!04_badge_wifi/src/isrgrootx1.der
+*.pem
+*.key
+*.crt
+credentials/
