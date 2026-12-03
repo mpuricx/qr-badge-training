@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Options of the badge application itself. Set them in prj.conf, like any
+# other Kconfig option:
+#
+#   CONFIG_BADGE_NAME="Your Name"
+
+menu "Conference badge"
+
+config BADGE_NAME
+	string "Name shown on the badge"
+	default "Ada Lovelace"
+
+config BADGE_TITLE
+	string "Job title shown under the name"
+	default "Field Engineer"
+
+config BADGE_COMPANY
+	string "Company shown in the top left corner"
+	default "Canonical"
+
+config BADGE_QR_TEXT
+	string "Text encoded in the QR code"
+	default "https://ubuntu.com/zephyr"
+	help
+	  Usually a link: your LinkedIn or GitHub profile, or your
+	  company's website. Anything a phone camera can make sense of
+	  works.
+
+config BADGE_QR_CAPTION
+	string "Text shown next to the QR code"
+	default "Scan to connect"
+
+config BADGE_CREDENTIALS_DIR
+	string "Directory that holds the device certificate and key"
+	default "/lfs1/credentials"
+	help
+	  The badge reads crt.der and key.der from this directory. They are
+	  uploaded over USB, see the training documentation. They are never
+	  part of the firmware or of this repository.
+
+config BADGE_TLS_SEC_TAG
+	int "TLS credential tag used for the connection to the gateway"
+	default 515765868
+
+config BADGE_SYNC_TIMEOUT_S
+	int "Longest time one step of a cloud sync may take, in seconds"
+	default 30
+	help
+	  Applies to joining the network and to the exchange itself. When it
+	  runs out, the badge gives up and goes back to sleep rather than
+	  drain the battery.
+
+endmenu
+
+source "Kconfig.zephyr"
