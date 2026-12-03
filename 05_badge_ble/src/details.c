@@ -35,6 +35,13 @@ static const char *const keys[DETAILS_FIELD_COUNT] = {
 	[DETAILS_COMPANY] = "company",
 };
 
+/* The values from prj.conf, used until the cloud says otherwise. */
+static const char *const defaults[DETAILS_FIELD_COUNT] = {
+	[DETAILS_NAME] = CONFIG_BADGE_NAME,
+	[DETAILS_TITLE] = CONFIG_BADGE_TITLE,
+	[DETAILS_COMPANY] = CONFIG_BADGE_COMPANY,
+};
+
 static char values[DETAILS_FIELD_COUNT][MAX_LEN] = {
 	[DETAILS_NAME] = CONFIG_BADGE_NAME,
 	[DETAILS_TITLE] = CONFIG_BADGE_TITLE,
@@ -90,6 +97,24 @@ int details_set(enum details_field field, const char *value, size_t len)
 	}
 	if (len == 0 || len >= MAX_LEN) {
 		return -EINVAL;
+	}
+
+	/*
+	 * A single dash means "no value from the cloud": go back to the
+	 * text from prj.conf. The training project uses it as the value
+	 * for every badge that has no setting of its own.
+	 */
+	if (len == 1 && value[0] == DETAILS_USE_DEFAULT) {
+		if (strcmp(values[field], defaults[field]) == 0) {
+			return 0;
+		}
+
+		strncpy(values[field], defaults[field], MAX_LEN - 1);
+		values[field][MAX_LEN - 1] = '\0';
+		snprintf(path, sizeof(path), "badge/%s", keys[field]);
+		LOG_INF("%s is back to \"%s\"", path, values[field]);
+
+		return settings_delete(path);
 	}
 	if (strlen(values[field]) == len && memcmp(values[field], value, len) == 0) {
 		return 0; /* unchanged: do not wear the flash */

@@ -26,9 +26,13 @@ void details_init(void);
  */
 const char *details_get(enum details_field field);
 
+/* A value of just this character means: use the text from prj.conf. */
+#define DETAILS_USE_DEFAULT '-'
+
 /*
  * Change a field and store it, so that it survives deep sleep and power
- * loss. The value does not need to be null terminated.
+ * loss. The value does not need to be null terminated. The value "-"
+ * removes the stored text and brings back the one from prj.conf.
  *
  * Returns 0, or a negative errno value.
  */
