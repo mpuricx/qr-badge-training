@@ -1,0 +1,32 @@
+# In-project SDK granting the environment access to the badge's USB port, and
+# installing the serial terminal used to talk to it.
+#
+# A Workshop environment is a container with no access to host devices by
+# default. Devices are declared here as plugs, then connected explicitly:
+#
+#   workshop connect zephyr-badge-training/board-devices:badge-console :custom-device
+#   workshop connect zephyr-badge-training/board-devices:badge-usb     :custom-device
+#
+# .workshop/zephyr-badge-training.yaml includes it by its directory name with a
+# "project-" prefix:  - name: project-board-devices
+name: board-devices
+plugs:
+  # The serial port of the ESP32-S3's built-in USB Serial/JTAG interface. It
+  # carries Zephyr's console and shell, and it is also what the flash runner
+  # (esptool) and the credential upload (smpmgr) talk to.
+  badge-console:
+    interface: custom-device
+    subsystem: tty
+    vendorid: "303a"
+    # 303a is Espressif. With no productid, this matches any Espressif device.
+    # If you have several attached, read the product ID of the badge from
+    # `lsusb` on your host and narrow the plug to it. Keep the quotes, so that
+    # YAML preserves any leading zero.
+    #productid: "1001"
+
+  # The same interface as a raw USB device.
+  badge-usb:
+    interface: custom-device
+    subsystem: usb
+    vendorid: "303a"
+    #productid: "1001"

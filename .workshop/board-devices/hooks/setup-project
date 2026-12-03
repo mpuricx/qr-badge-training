@@ -1,0 +1,13 @@
+#!/bin/bash
+#
+# Workshop runs this every time the environment is built or refreshed, which is
+# why the serial terminal belongs here: a refresh rebuilds the filesystem, so
+# anything installed by hand inside `workshop shell` is lost, and anything
+# installed here comes back.
+#
+# A non-zero exit rolls the refresh back rather than leaving the environment
+# half-built.
+set -euo pipefail
+
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tio
