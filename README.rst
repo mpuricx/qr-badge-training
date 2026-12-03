@@ -126,6 +126,19 @@ the ``zephyr-xiao-ee05`` module, and the build finds it because the manifest
 brought that module into the workspace. No ``-DBOARD_ROOT`` or other flag is
 needed.
 
+Verify the toolchain without hardware
+=====================================
+
+``01_helloworld`` runs under QEMU, so the whole toolchain can be checked before
+a badge is connected:
+
+.. code-block:: console
+
+   $ workshop run zephyr-badge-training -- build -p always -b qemu_x86 01_helloworld
+   $ workshop run zephyr-badge-training -- run
+
+Press ``Ctrl-A`` then ``x`` to leave QEMU.
+
 Flashing hardware
 *****************
 

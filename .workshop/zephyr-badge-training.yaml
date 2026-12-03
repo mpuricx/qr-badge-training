@@ -16,7 +16,9 @@ base: ubuntu@26.04
 
 # Zephyr 26.04 LTS is published as a set of versioned SDKs. The cross-compiler
 # is a separate SDK per architecture: zephyr-xtensa-espressif-esp32s3 builds
-# for the badge's ESP32-S3. project-board-devices is the in-project SDK in
+# for the badge's ESP32-S3, zephyr-amd64 builds for qemu_x86, which is used
+# once to check the setup without hardware. project-board-devices is the
+# in-project SDK in
 # .workshop/board-devices/: it declares the badge's USB port as plugs, and
 # installs tio.
 sdks:
@@ -27,6 +29,8 @@ sdks:
   - name: zephyr-sdk-ng
     channel: 26.04.0/stable
   - name: zephyr-xtensa-espressif-esp32s3
+    channel: 26.04.0/stable
+  - name: zephyr-amd64
     channel: 26.04.0/stable
   - name: project-board-devices
 
@@ -39,6 +43,8 @@ connections:
     slot: zephyr-sdk-ng:sdk-ng
   - plug: zephyr-sdk-ng:xtensa-espressif-esp32s3
     slot: zephyr-xtensa-espressif-esp32s3:toolchain
+  - plug: zephyr-sdk-ng:amd64
+    slot: zephyr-amd64:toolchain
 
 # Named commands, run from the workspace directory on the host as
 #   workshop run zephyr-badge-training -- <action> [arguments]
@@ -66,7 +72,13 @@ actions:
     source /var/lib/workshop/sdk/zephyr/venv/bin/activate
     cd /project/app
     west build "$@"
-  # The badge-usb plug creates the serial port owned by root, so esptool cannot
+  # Run the last build under QEMU. Only works if it was built for an emulated
+  # target such as qemu_x86.
+  run: |
+    source /var/lib/workshop/sdk/zephyr/venv/bin/activate
+    cd /project/app
+    west build -t run "$@"
+  # The badge-console plug creates the serial port owned by root, so esptool cannot
   # open it as the workshop user. Make it accessible before flashing; this runs
   # every time because the node is recreated when the badge is replugged or
   # wakes from deep sleep.
