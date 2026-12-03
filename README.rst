@@ -93,8 +93,10 @@ The ``init`` action runs the west commands that create the workspace::
    west zephyr-export
    west blobs fetch hal_espressif
 
-and installs the Python packages that Pouch's build and the credential upload
-need. ``init`` is safe to re-run, and doing so brings the tree back in line
+and installs ``smpmgr``, which uploads the device certificate in exercises 4
+and 5. Pouch's build also needs the ``zcbor`` Python package; the environment
+installs it as the system package ``python3-zcbor``. Outside Workshop, install
+it with ``pip install -r modules/lib/pouch/requirements.txt``. ``init`` is safe to re-run, and doing so brings the tree back in line
 with whatever ``west.yml`` pins.
 
 ``west update`` clones Zephyr and its modules, and also the three projects

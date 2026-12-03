@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Workshop runs this every time the environment is built or refreshed, which is
-# why the serial terminal belongs here: a refresh rebuilds the filesystem, so
+# why the packages below belong here: a refresh rebuilds the filesystem, so
 # anything installed by hand inside `workshop shell` is lost, and anything
 # installed here comes back.
 #
@@ -10,4 +10,9 @@
 set -euo pipefail
 
 sudo apt-get update
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tio
+# tio: the serial terminal behind the console action.
+# python3-zcbor: Pouch generates CBOR code with zcbor while it builds. west
+# runs the build with the system Python, so zcbor has to be a system package.
+# It comes from the Zephyr toolchain archive the environment already uses, in
+# the version Pouch pins.
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tio python3-zcbor

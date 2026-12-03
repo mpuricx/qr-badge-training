@@ -53,8 +53,8 @@ actions:
   # 26.04 LTS tree and the modules app/west.yml adds to it, and make the tree
   # discoverable by CMake. Then fetch what the cloud exercises need on top:
   # Espressif's WiFi and Bluetooth libraries, which are distributed as binaries
-  # and so are not part of any git repository, and the Python packages used by
-  # Pouch's build and by the credential upload. Safe to re-run; doing so updates
+  # and so are not part of any git repository, and smpmgr, the tool behind the
+  # credentials action. Safe to re-run; doing so updates
   # the tree to whatever app/west.yml currently pins.
   init: |
     source /var/lib/workshop/sdk/zephyr/venv/bin/activate
@@ -63,7 +63,7 @@ actions:
     west update --narrow -o=--depth=1
     west zephyr-export
     west blobs fetch hal_espressif
-    uv pip install -r modules/lib/pouch/requirements.txt smpmgr
+    uv pip install smpmgr
   # Update the tree after app/west.yml changes.
   sync: |
     cd /project
