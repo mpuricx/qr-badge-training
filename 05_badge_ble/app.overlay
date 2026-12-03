@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 2025 Golioth, Inc.
+ * Copyright (c) 2026 Canonical Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * A LittleFS file system on the board's "storage" flash partition, mounted
+ * at /lfs1 during boot. It holds the device certificate and key, the WiFi
+ * credentials, and the badge details received from the cloud.
+ */
+/ {
+	fstab {
+		compatible = "zephyr,fstab";
+
+		lfs1: lfs1 {
+			compatible = "zephyr,fstab,littlefs";
+			mount-point = "/lfs1";
+			partition = <&storage_partition>;
+			automount;
+			read-size = <16>;
+			prog-size = <16>;
+			cache-size = <64>;
+			lookahead-size = <32>;
+			block-cycles = <512>;
+		};
+	};
+};
