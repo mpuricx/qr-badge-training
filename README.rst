@@ -67,7 +67,7 @@ environment definition up to the workspace root:
 
    $ mkdir -p ~/zephyr-badge-training
    $ cd ~/zephyr-badge-training
-   $ git clone https://github.com/canonical/zephyr-badge-training.git app
+   $ git clone https://github.com/mpuricx/qr-badge-training.git app
    $ cp -r app/.workshop .
 
 The clone is named ``app`` because ``west.yml`` declares ``self: path: app``.

@@ -19,8 +19,8 @@ manifest:
   remotes:
     - name: canonical-lts
       url-base: https://git.launchpad.net/~arctic-tern/zephyr-rtos/+git
-    - name: canonical
-      url-base: https://github.com/canonical
+    - name: mpuricx
+      url-base: https://github.com/mpuricx
     - name: golioth
       url-base: https://github.com/golioth
 
@@ -32,12 +32,12 @@ manifest:
       import: true
 
     - name: zephyr-ssd1677
-      remote: canonical
+      remote: mpuricx
       revision: v0.1.0
       path: modules/drivers/ssd1677
 
     - name: zephyr-xiao-ee05
-      remote: canonical
+      remote: mpuricx
       revision: v0.1.0
       path: modules/boards/xiao-ee05
 
